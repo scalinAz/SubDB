@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: subcontractor-platform-api
+    runtime: docker
+    plan: free
+    envVars:
+      # Адрес фронтенда (можно несколько через запятую). Нужен, если фронтенд
+      # обращается к бэкенду напрямую, с другого адреса.
+      - key: FRONTEND_ORIGIN
+        value: https://subcontractor-platform-web.onrender.com
+      # Пароль для входа. Значение вводится в панели Render, в репозиторий
+      # его класть нельзя.
+      - key: APP_PASSWORD
+        sync: false

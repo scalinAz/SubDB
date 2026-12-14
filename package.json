@@ -1,0 +1,10 @@
+{
+  "name": "subcontractor-platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n frontend,backend -c blue,green \"npm run dev --prefix frontend\" \"cd backend && APP_PASSWORD=${APP_PASSWORD:-dev} uvicorn main:app --reload --port 8000\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
