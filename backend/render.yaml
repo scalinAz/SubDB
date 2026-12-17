@@ -1,15 +1,19 @@
 services:
+  # Бэкенд (FastAPI в Docker; нужен Docker, потому что OCR требует системных пакетов)
   - type: web
     name: subcontractor-platform-api
     runtime: docker
     plan: free
     rootDir: backend
     envVars:
+      # Адрес фронтенда ровно как в браузере: https, без слэша на конце
       - key: FRONTEND_ORIGIN
         value: https://subcontractor-platform-web.onrender.com
+      # Пароль для входа. Значение вводится в панели Render, в репозиторий его не кладут
       - key: APP_PASSWORD
         sync: false
 
+  # Фронтенд (статический сайт)
   - type: web
     name: subcontractor-platform-web
     runtime: static
@@ -17,5 +21,7 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
-      - key: VITE_API_URL
+      # Адрес бэкенда: https, без слэша на конце и без /api.
+      # Если Render дал бэкенду адрес с добавочным суффиксом, впишите его точно как в панели.
+      - key: VITE_API_BASE_URL
         value: https://subcontractor-platform-api.onrender.com
